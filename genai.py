@@ -10,7 +10,7 @@ hour_band ('00-04 Night','06-22 Day','22-24 Late'), experiment_group ('free_deli
 refund (refunded amount, 0 if none), delivery_fee, net_revenue, rider_cost, packaging_cost, store_cost,
 cm (contribution margin of the order, includes night store cost), promised_minutes, delivered_minutes,
 post_launch BOOLEAN (on/after 2026-09-28), is_night BOOLEAN (00:00-04:00).
-Rules: unless the user says otherwise filter post_launch. 'day' means NOT is_night. AOV=avg(gmv). Margin per order=avg(cm).
+Rules: filter post_launch by default. BUT if the question says all weeks, all 16 weeks, all time, overall history or before launch, do NOT filter post_launch (for before launch use NOT post_launch). 'day' means NOT is_night. AOV=avg(gmv). Margin per order=avg(cm).
 Net GMV=sum(gmv-refund). On-time %=100*avg((delivered_minutes<=promised_minutes)::INT). Refund rate=100*sum(refund)/sum(gmv).
 Users assigned in the experiment: free_delivery 21098, control 20902 (includes users with no orders)."""
 EXAMPLES = {  # pre-written and checked; work without any API key
